@@ -8,6 +8,7 @@
     "activeTab"
   ],
   "host_permissions": [
+    "http://localhost:3001/*",
     "https://web.whatsapp.com/*"
   ],
   "content_scripts": [

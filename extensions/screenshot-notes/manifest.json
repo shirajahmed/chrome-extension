@@ -10,8 +10,7 @@
     "scripting"
   ],
   "host_permissions": [
-    "http://localhost:3002/*",
-    "<all_urls>"
+    "http://localhost:3002/*"
   ],
   "action": {
     "default_popup": "popup.html",
@@ -19,15 +18,5 @@
   },
   "background": {
     "service_worker": "background.js"
-  },
-  "web_accessible_resources": [
-    {
-      "resources": [
-        "html2canvas.min.js"
-      ],
-      "matches": [
-        "<all_urls>"
-      ]
-    }
-  ]
+  }
 }

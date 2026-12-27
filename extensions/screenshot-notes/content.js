@@ -51,35 +51,35 @@
     toolbar.style.display = 'none'; // Hide toolbar from screenshot
     overlay.style.display = 'none'; // Hide overlay
 
-    html2canvas(document.body, {
-      x: window.scrollX,
-      y: window.scrollY,
-      width: window.innerWidth,
-      height: window.innerHeight,
-      useCORS: true
-    }).then(canvas => {
-      const dataUrl = canvas.toDataURL('image/png');
-      chrome.runtime.sendMessage({ action: 'annotatedScreenshot', dataUrl: dataUrl });
-      
-      // Cleanup
-      overlay.remove();
-      toolbar.remove();
-      document.querySelectorAll('.annotation-text-note').forEach(el => el.remove());
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        chrome.runtime.sendMessage({ action: 'captureAnnotatedTab' }, () => {
+          document.removeEventListener('mouseup', handleHighlightSelection);
+          overlay.remove();
+          toolbar.remove();
+          document.querySelectorAll('.annotation-text-note').forEach(el => el.remove());
+        });
+      });
     });
   });
-  
-  document.addEventListener('mouseup', () => {
-    if (isHighlighting) {
-      const selection = window.getSelection();
-      if (selection.toString()) {
-        const range = selection.getRangeAt(0);
-        const span = document.createElement('span');
-        span.className = 'highlight';
-        range.surroundContents(span);
-        selection.removeAllRanges();
-      }
+
+  function handleHighlightSelection() {
+    if (!isHighlighting) return;
+    const selection = window.getSelection();
+    if (!selection || !selection.toString().trim() || selection.rangeCount === 0) return;
+    try {
+      const range = selection.getRangeAt(0);
+      const span = document.createElement('span');
+      span.className = 'highlight';
+      range.surroundContents(span);
+      selection.removeAllRanges();
+    } catch (err) {
+      // surroundContents throws if selection crosses element boundaries
+      console.warn('Could not highlight cross-element selection:', err);
     }
-  }, { once: true }); // Use once to avoid multiple highlights
+  }
+
+  document.addEventListener('mouseup', handleHighlightSelection);
 
   function makeDraggable(element) {
     let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;

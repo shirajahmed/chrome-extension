@@ -6,8 +6,14 @@ document.addEventListener('DOMContentLoaded', async () => {
   const savedItemsDiv = document.getElementById('savedItems');
   const screenshotStatus = document.getElementById('screenshotStatus');
 
-  const API_URL = 'http://localhost:3002';
-  const USER_ID = 'user123';
+  const authData = await chrome.storage.local.get(['userId', 'apiKey', 'apiUrl']);
+  const API_URL = authData.apiUrl || 'http://localhost:3002';
+  const USER_ID = authData.userId || (crypto.randomUUID ? crypto.randomUUID() : `user-${Date.now()}-${Math.random().toString(36).slice(2)}`);
+  const API_KEY = authData.apiKey || '';
+  if (!authData.userId) {
+    await chrome.storage.local.set({ userId: USER_ID });
+  }
+  const getAuthHeaders = (extra = {}) => (API_KEY ? { ...extra, 'x-api-key': API_KEY } : extra);
 
   // Check for a pending screenshot when popup opens
   updateScreenshotStatus();
@@ -33,7 +39,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       updateScreenshotStatus();
     } catch (error) {
       console.error('Screenshot failed:', error);
-      alert('Could not take screenshot.');
+      screenshotStatus.textContent = 'Could not take screenshot.';
+      screenshotStatus.style.color = '#b71c1c';
     }
   });
 
@@ -42,8 +49,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (tab) {
       // Save tab info for later, and clear old screenshot data
       await chrome.storage.local.set({ tabUrl: tab.url, tabTitle: tab.title, simpleScreenshotUrl: null, annotatedScreenshotUrl: null });
-      // Message background to inject scripts
-      chrome.runtime.sendMessage({ action: 'enableAnnotation' });
+      // Message background to inject scripts into the active tab
+      chrome.runtime.sendMessage({ action: 'enableAnnotation', tabId: tab.id });
       window.close();
     }
   });
@@ -54,7 +61,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     const imageData = data.annotatedScreenshotUrl || data.simpleScreenshotUrl;
 
     if (!imageData) {
-      alert('Please take or capture a screenshot first');
+      screenshotStatus.textContent = 'Please take or capture a screenshot first.';
+      screenshotStatus.style.color = '#b71c1c';
       return;
     }
 
@@ -71,7 +79,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     try {
       const response = await fetch(`${API_URL}/api/screenshots`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify(payload),
       });
 
@@ -88,14 +96,18 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     } catch (error) {
       console.error('Error saving screenshot:', error);
-      alert('Failed to save screenshot. Is the backend running?');
+      screenshotStatus.textContent = 'Failed to save screenshot. Is the backend running?';
+      screenshotStatus.style.color = '#b71c1c';
     }
   });
 
   exportPDFBtn.addEventListener('click', async () => {
     exportPDFBtn.textContent = '📄 Generating...';
     try {
-      const response = await fetch(`${API_URL}/api/export-pdf/${USER_ID}`, { method: 'POST' });
+      const response = await fetch(`${API_URL}/api/export-pdf/${encodeURIComponent(USER_ID)}`, {
+        method: 'POST',
+        headers: getAuthHeaders()
+      });
       if (!response.ok) {
         const err = await response.json();
         throw new Error(err.message || 'Could not generate PDF.');
@@ -112,7 +124,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       a.remove();
     } catch (error) {
       console.error('Error exporting PDF:', error);
-      alert(`Failed to export PDF: ${error.message}`);
+      screenshotStatus.textContent = `Failed to export PDF: ${error.message}`;
+      screenshotStatus.style.color = '#b71c1c';
     } finally {
       exportPDFBtn.textContent = '📄 Export All as PDF';
     }
@@ -120,27 +133,78 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   async function loadSavedItems() {
     try {
-      const response = await fetch(`${API_URL}/api/screenshots/${USER_ID}`);
+      const response = await fetch(`${API_URL}/api/screenshots/${encodeURIComponent(USER_ID)}`, {
+        headers: getAuthHeaders()
+      });
       if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
       const screenshots = await response.json();
       if (screenshots.length === 0) {
-        savedItemsDiv.innerHTML = '<p>No items saved yet.</p>';
+        const empty = document.createElement('p');
+        empty.textContent = 'No items saved yet.';
+        savedItemsDiv.replaceChildren(empty);
         return;
       }
-      savedItemsDiv.innerHTML = screenshots.map(item => `
-        <div class="item" data-id="${item.id}">
-          <img src="${API_URL}/${item.image_path.replace(/\/g, '/')}" width="100" style="float:left; margin-right: 10px;"/>
-          <strong>${item.title}</strong><br>
-          <small>${item.url}</small><br>
-          <p>${item.notes}</p>
-          <div class="tags">Tags: ${JSON.parse(item.tags).join(', ')}</div>
-          <small>Folder: ${item.folder}</small>
-          <button class="delete-btn">Delete</button>
-        </div>
-      `).join('');
+      const fragment = document.createDocumentFragment();
+      screenshots.forEach(item => {
+        const itemDiv = document.createElement('div');
+        itemDiv.className = 'item';
+        itemDiv.dataset.id = String(item.id);
+
+        const img = document.createElement('img');
+        const safePath = String(item.image_path || '').replace(/\\/g, '/').replace(/^\/+/, '');
+        img.src = `${API_URL}/${safePath}`;
+        img.width = 100;
+        img.style.float = 'left';
+        img.style.marginRight = '10px';
+        img.alt = item.title || 'Screenshot';
+
+        const titleEl = document.createElement('strong');
+        titleEl.textContent = item.title || 'Untitled';
+
+        const urlEl = document.createElement('small');
+        urlEl.textContent = item.url || '';
+
+        const notesEl = document.createElement('p');
+        notesEl.textContent = item.notes || '';
+
+        let parsedTags = [];
+        try {
+          const maybeTags = JSON.parse(item.tags || '[]');
+          parsedTags = Array.isArray(maybeTags) ? maybeTags : [];
+        } catch {
+          parsedTags = [];
+        }
+
+        const tagsEl = document.createElement('div');
+        tagsEl.className = 'tags';
+        tagsEl.textContent = `Tags: ${parsedTags.join(', ')}`;
+
+        const folderEl = document.createElement('small');
+        folderEl.textContent = `Folder: ${item.folder || 'Default'}`;
+
+        const deleteBtn = document.createElement('button');
+        deleteBtn.className = 'delete-btn';
+        deleteBtn.textContent = 'Delete';
+
+        itemDiv.append(
+          img,
+          titleEl,
+          document.createElement('br'),
+          urlEl,
+          document.createElement('br'),
+          notesEl,
+          tagsEl,
+          folderEl,
+          deleteBtn
+        );
+        fragment.appendChild(itemDiv);
+      });
+      savedItemsDiv.replaceChildren(fragment);
     } catch (error) {
       console.error('Error loading items:', error);
-      savedItemsDiv.innerHTML = '<p>Could not load saved items. Is the backend running?</p>';
+      const errEl = document.createElement('p');
+      errEl.textContent = 'Could not load saved items. Is the backend running?';
+      savedItemsDiv.replaceChildren(errEl);
     }
   }
 
@@ -150,12 +214,16 @@ document.addEventListener('DOMContentLoaded', async () => {
       const id = itemDiv.dataset.id;
       if (confirm('Are you sure you want to delete this item?')) {
         try {
-          const response = await fetch(`${API_URL}/api/screenshots/${id}`, { method: 'DELETE' });
+          const response = await fetch(
+            `${API_URL}/api/screenshots/${encodeURIComponent(id)}?userId=${encodeURIComponent(USER_ID)}`,
+            { method: 'DELETE', headers: getAuthHeaders() }
+          );
           if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
           itemDiv.remove();
         } catch (error) {
           console.error('Error deleting item:', error);
-          alert('Failed to delete item.');
+          screenshotStatus.textContent = 'Failed to delete item.';
+          screenshotStatus.style.color = '#b71c1c';
         }
       }
     }

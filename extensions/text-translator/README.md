@@ -1,28 +1,35 @@
-# Text Selection Translator
+# Text Selection Translator (Extension)
 
-Translates selected text on any webpage using Gemini AI and displays the result in a floating tooltip with a Copy button.
-
-## Status
-- **State:** Working
-- **Storage:** `chrome.storage.sync` (`enabled`, `language`)
-- **Backend:** `backends/translator-backend` (port `3000`, uses `gemini-2.5-flash-lite`)
+Highlight text on any webpage to translate it via Gemini AI in a floating tooltip with a one-click **Copy** button.
 
 ## Features
-- Translates highlighted text on any webpage on `mouseup`
-- Floating dark tooltip with loading spinner, error state, and Copy button
-- Configurable target language (default: `Hindi`) and enable/disable toggle in popup
+- Instant translation on text selection (`mouseup`) on any webpage
+- Floating dark tooltip with loading spinner, error state, and **Copy** button
+- Supported languages: `Hindi`, `English`, `French`, `Spanish`, `German`, `Japanese`
+- Enable/disable toggle in the popup
+- Configurable **Backend URL** right in the popup (validated for `https://` or `http://localhost:`)
 
-## Setup
-1. Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**.
-2. Select `extensions/text-translator`.
-3. To run the backend locally instead of the hosted Render endpoint:
+## Setup & How to Run
+1. Open Chrome and navigate to `chrome://extensions`.
+2. Turn on **Developer mode** (top-right).
+3. Click **Load unpacked** and select `extensions/text-translator`.
+4. (Optional) To run your own backend locally instead of the default Render deployment:
    ```bash
    cd backends/translator-backend
    npm install
-   # Add GEMINI_API_KEY=... to .env
+   # Create .env with GEMINI_API_KEY=...
    npm start
    ```
-   Update the `fetch` URL in `content.js` to `http://localhost:3000/translate` if testing locally.
+   Then set **Backend URL** in the popup to `http://localhost:3000/translate`.
+   See [backends/translator-backend/README.md](../../backends/translator-backend/README.md).
 
-## Known Issues / TODO
-- Backend URL in `content.js` is hardcoded to `https://translator-backend-2t90.onrender.com/translate`.
+## Configuration & Storage
+Uses `chrome.storage.sync`:
+- `enabled`: Boolean toggle (default: `true`)
+- `language`: Target language (default: `Hindi`)
+- `backendUrl`: Translation endpoint URL (default: `https://translator-backend-2t90.onrender.com/translate`)
+
+## Important Notes & Security
+- Tooltip uses safe DOM APIs (`createElement` / `textContent`) to prevent XSS.
+- Spinner `<style>` tag is injected only once per page.
+- URL validation blocks insecure non-local `http://` endpoints.

@@ -8,6 +8,7 @@
     "activeTab"
   ],
   "host_permissions": [
+    "http://localhost:3004/*",
     "https://chat.openai.com/*",
     "https://gemini.google.com/*"
   ],

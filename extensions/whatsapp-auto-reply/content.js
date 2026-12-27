@@ -1,11 +1,16 @@
 let isAutoReplyEnabled = false;
 let replyMessages = [];
+let userId = '';
+let apiKey = '';
 let processedMessages = new Set();
+const API_URL = 'http://localhost:3001';
 
 // Load settings
-chrome.storage.local.get(['autoReplyEnabled', 'replyMessages'], (data) => {
+chrome.storage.local.get(['autoReplyEnabled', 'replyMessages', 'userId', 'apiKey'], (data) => {
   isAutoReplyEnabled = data.autoReplyEnabled || false;
   replyMessages = data.replyMessages || [];
+  userId = data.userId || '';
+  apiKey = data.apiKey || '';
 });
 
 // Listen for storage changes
@@ -15,6 +20,12 @@ chrome.storage.onChanged.addListener((changes) => {
   }
   if (changes.replyMessages) {
     replyMessages = changes.replyMessages.newValue || [];
+  }
+  if (changes.userId) {
+    userId = changes.userId.newValue || '';
+  }
+  if (changes.apiKey) {
+    apiKey = changes.apiKey.newValue || '';
   }
 });
 
@@ -44,8 +55,23 @@ function processMessage(messageElement) {
   );
   
   if (matchingReply) {
-    setTimeout(() => sendReply(matchingReply.message), matchingReply.delay * 1000);
+    setTimeout(() => {
+      sendReply(matchingReply.message);
+      logAutoReply(messageText, matchingReply.message);
+    }, matchingReply.delay * 1000);
   }
+}
+
+function logAutoReply(incomingText, replyText) {
+  if (!userId) return;
+  const headers = { 'Content-Type': 'application/json' };
+  if (apiKey) headers['x-api-key'] = apiKey;
+  const contact = document.querySelector('header span[title]')?.getAttribute('title') || 'Unknown';
+  fetch(`${API_URL}/api/log-message`, {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({ userId, contact, message: incomingText, replySent: replyText })
+  }).catch(() => {});
 }
 
 function sendReply(message) {

@@ -1,23 +1,36 @@
-# WhatsApp Auto Reply
+# WhatsApp Auto Reply (Extension)
 
-Automatically reply to incoming messages on WhatsApp Web using keyword rules and configurable delays.
-
-## Status
-- **State:** Local only (backend not connected)
-- **Storage:** `chrome.storage.local` (`autoReplyEnabled`, `replyMessages`)
-- **Backend:** `backends/whatsapp-backend` (port `3001`, not yet wired)
+Automatically reply to incoming messages on WhatsApp Web using keyword rules, configurable delays, backend sync, and reply logging.
 
 ## Features
-- Enable/disable toggle in popup
-- Multiple keyword-based auto-reply rules with configurable delay (in seconds)
-- Uses a `MutationObserver` on `web.whatsapp.com` to detect incoming messages
+- Enable/disable auto-reply toggle in the popup
+- Multiple keyword-based (or catch-all) auto-reply rules with configurable delays (`1–3600s`)
+- Watches incoming messages on `https://web.whatsapp.com` using a `MutationObserver`
+- Syncs rules with `backends/whatsapp-backend` when running (falls back gracefully to local storage when offline)
+- Best-effort logging of sent auto-replies to `POST /api/log-message`
 
-## Setup
-1. Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**.
-2. Select `extensions/whatsapp-auto-reply`.
-3. Open `https://web.whatsapp.com` and configure rules in the popup.
+## Setup & How to Run
+1. Open Chrome and navigate to `chrome://extensions`.
+2. Turn on **Developer mode** (top-right).
+3. Click **Load unpacked** and select `extensions/whatsapp-auto-reply`.
+4. (Optional) Start the backend for rule sync and reply logging:
+   ```bash
+   cd backends/whatsapp-backend
+   npm install
+   npm start
+   ```
+   See [backends/whatsapp-backend/README.md](../../backends/whatsapp-backend/README.md).
+5. Open `https://web.whatsapp.com`, enable auto-reply, and add rules in the popup.
 
-## Known Issues / TODO
-- `popup.js` uses inline `onclick="removeMessage(...)"`, which is blocked by Manifest V3 CSP.
-- Not yet connected to `backends/whatsapp-backend` for cloud sync or message logging.
-- WhatsApp Web DOM selectors (`[data-tab="10"]`, `[data-icon="send"]`) can break when WhatsApp updates its UI.
+## Configuration & Storage
+Uses `chrome.storage.local`:
+- `autoReplyEnabled`: Boolean toggle
+- `replyMessages`: Cached array of `{ id, keyword, message, delay }`
+- `userId`: Auto-generated per-install UUID (`crypto.randomUUID()`)
+- `apiUrl` *(optional)*: Custom backend URL (default: `http://localhost:3001`)
+- `apiKey` *(optional)*: Sent as `x-api-key` header if your backend sets `API_KEY`
+
+## Important Notes & Security
+- Manifest V3 CSP compliant (uses `addEventListener`, no inline `onclick`).
+- Uses safe DOM APIs (`createElement` / `textContent`) to prevent XSS.
+- WhatsApp Web DOM selectors (`[data-tab="10"]`, `[data-icon="send"]`, `[data-icon="msg-check"]`) may need updating if WhatsApp changes its web UI.
