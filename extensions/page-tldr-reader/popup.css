@@ -1,0 +1,78 @@
+body {
+  width: 360px;
+  margin: 0;
+  padding: 14px;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #fafafa;
+  color: #18181b;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+h3 { margin: 0; font-size: 16px; }
+.badge {
+  background: #fef3c7;
+  color: #92400e;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+select {
+  padding: 5px;
+  border-radius: 6px;
+  border: 1px solid #d4d4d8;
+}
+button {
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+button.primary { flex: 1; background: #ea580c; color: #fff; }
+button.secondary { background: #e4e4e7; color: #18181b; }
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+.chip {
+  background: #ffedd5;
+  color: #9a3412;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.summary-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  max-height: 280px;
+  overflow-y: auto;
+}
+.status {
+  margin-top: 8px;
+  font-size: 11px;
+  color: #166534;
+  background: #dcfce7;
+  padding: 6px 8px;
+  border-radius: 6px;
+}

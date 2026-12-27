@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Page Zen Pet",
+  "version": "1.0.0",
+  "description": "A cozy virtual desktop pet that levels up as you take mindful breaks",
+  "permissions": ["storage"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Page Zen Pet"
+  }
+}

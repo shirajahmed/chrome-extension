@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Page Zen Pet</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h3 id="petName">Mochi</h3>
+    <span id="levelBadge" class="badge">Lv. 1</span>
+  </header>
+
+  <div class="stage">
+    <div id="petEmoji" class="pet">🐱</div>
+    <div id="moodText" class="mood">Happy & curious!</div>
+  </div>
+
+  <div class="bars">
+    <label>Hunger <div class="bar"><div id="hungerBar" class="fill green"></div></div></label>
+    <label>Energy <div class="bar"><div id="energyBar" class="fill blue"></div></div></label>
+    <label>XP <div class="bar"><div id="xpBar" class="fill purple"></div></div></label>
+  </div>
+
+  <div class="actions">
+    <button id="feedBtn">🍎 Feed</button>
+    <button id="playBtn">🎾 Play</button>
+    <button id="restBtn">😴 Rest</button>
+  </div>
+
+  <div class="row">
+    <input id="nameInput" type="text" placeholder="Rename your pet...">
+    <button id="renameBtn" class="secondary">Save</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

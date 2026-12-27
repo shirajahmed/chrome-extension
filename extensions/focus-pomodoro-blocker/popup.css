@@ -1,0 +1,70 @@
+body {
+  width: 320px;
+  margin: 0;
+  padding: 14px;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #f8fafc;
+  color: #0f172a;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+h3 { margin: 0; font-size: 16px; }
+.badge {
+  background: #dcfce7;
+  color: #166534;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.timer-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 12px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+.timer {
+  font-size: 38px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 8px;
+  color: #0f172a;
+}
+.row, .presets { display: flex; gap: 6px; justify-content: center; margin-bottom: 6px; }
+button {
+  padding: 7px 10px;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+button.primary { flex: 1; background: #16a34a; color: #fff; }
+button.secondary { background: #e2e8f0; color: #0f172a; }
+button.chip { background: #f1f5f9; color: #334155; padding: 4px 10px; font-size: 11px; }
+label { font-size: 12px; font-weight: 600; display: block; margin-bottom: 5px; }
+input {
+  flex: 1;
+  padding: 6px 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 12px;
+}
+.list { display: flex; flex-direction: column; gap: 5px; max-height: 140px; overflow-y: auto; }
+.domain-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 12px;
+}
+.domain-item button { background: #fee2e2; color: #b91c1c; padding: 3px 7px; font-size: 11px; }

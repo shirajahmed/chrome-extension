@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tab Vault</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h3>Tab Vault</h3>
+    <span id="tabCount" class="badge">0 tabs</span>
+  </header>
+
+  <div class="row">
+    <input id="sessionName" type="text" placeholder="Session name (e.g. Work Research)">
+    <button id="saveSessionBtn" class="primary">Save</button>
+  </div>
+
+  <div class="actions">
+    <button id="dedupeBtn" class="secondary">Remove Duplicates</button>
+    <button id="exportBtn" class="secondary">Export JSON</button>
+  </div>
+
+  <div id="status" class="status" hidden></div>
+
+  <input id="searchInput" type="text" placeholder="Search saved sessions...">
+  <div id="sessionsList" class="list"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

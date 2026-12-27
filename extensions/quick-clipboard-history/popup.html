@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Quick Clipboard History</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h3>Clipboard Vault</h3>
+    <button id="clearBtn" class="link-danger">Clear Unpinned</button>
+  </header>
+
+  <textarea id="clipInput" rows="2" placeholder="Paste or type a snippet to save..."></textarea>
+  <div class="row">
+    <button id="addClipBtn" class="primary">Save Snippet</button>
+    <button id="pasteBtn" class="secondary">Grab Clipboard</button>
+  </div>
+
+  <div id="status" class="status" hidden></div>
+  <input id="searchInput" type="text" placeholder="Search snippets...">
+  <div id="clipList" class="list"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

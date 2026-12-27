@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>QA Edge Form Filler</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h3>QA Form Filler</h3>
+    <span class="badge">Local Only</span>
+  </header>
+
+  <p class="subtitle">Test forms fast with synthetic, edge-case, or escaping probe data.</p>
+
+  <div class="buttons">
+    <button id="realisticBtn" class="primary">Fill Realistic Synthetic</button>
+    <button id="boundaryBtn" class="warn">Fill Boundary / Unicode</button>
+    <button id="probeBtn" class="accent">Fill Escaping QA Probes</button>
+    <button id="clearBtn" class="secondary">Clear All Fields</button>
+  </div>
+
+  <div class="box">
+    <label>Custom Synthetic Email Domain:
+      <input id="emailDomain" type="text" value="example.com" placeholder="example.com">
+    </label>
+  </div>
+
+  <div id="status" class="status" hidden></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

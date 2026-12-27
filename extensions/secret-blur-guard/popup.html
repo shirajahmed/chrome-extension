@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Secret & PII Blur Guard</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h3>Secret Blur Guard</h3>
+    <span id="countBadge" class="badge">0 found</span>
+  </header>
+
+  <div class="toggles">
+    <label><input id="optSecrets" type="checkbox" checked> API Keys / JWTs / Tokens</label>
+    <label><input id="optPii" type="checkbox" checked> Emails / Phone Numbers</label>
+    <label><input id="optInputs" type="checkbox" checked> Password &amp; Key Inputs</label>
+  </div>
+
+  <div class="actions">
+    <button id="scanBtn" class="secondary">Scan Page</button>
+    <button id="blurBtn" class="primary">Blur Matches</button>
+    <button id="unblurBtn" class="secondary">Restore</button>
+  </div>
+
+  <div id="status" class="status" hidden></div>
+  <div id="findingsList" class="list"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

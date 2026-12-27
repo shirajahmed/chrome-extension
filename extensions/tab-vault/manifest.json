@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Vault",
+  "version": "1.0.0",
+  "description": "Save, search, restore tab sessions and remove duplicate open tabs",
+  "permissions": ["tabs", "storage"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Tab Vault"
+  }
+}

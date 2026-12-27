@@ -1,0 +1,66 @@
+body {
+  width: 340px;
+  margin: 0;
+  padding: 14px;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #f8fafc;
+  color: #0f172a;
+}
+h3 { margin: 0 0 10px; font-size: 16px; }
+.box {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+.output-row, .row { display: flex; gap: 6px; margin-bottom: 8px; }
+input[type="text"], input[type="password"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px 9px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: ui-monospace, monospace;
+}
+.slider-label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+.checks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+button {
+  padding: 7px 10px;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+button.primary { flex: 1; background: #4f46e5; color: #fff; }
+button.secondary { background: #e2e8f0; color: #0f172a; }
+.small { font-size: 12px; font-weight: 600; display: block; margin-bottom: 5px; }
+.meter {
+  height: 7px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 8px 0 6px;
+}
+.meter-bar { height: 100%; width: 0%; transition: width 0.2s ease; background: #ef4444; }
+.meta { font-size: 11px; color: #475569; line-height: 1.4; }
+.status {
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  background: #e0e7ff;
+  color: #3730a3;
+}

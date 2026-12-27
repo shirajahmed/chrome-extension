@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Page TL;DR Reader",
+  "version": "1.0.0",
+  "description": "Summarize any article into key takeaways, keywords, and reading time offline",
+  "permissions": ["activeTab", "scripting"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Page TL;DR Reader"
+  }
+}

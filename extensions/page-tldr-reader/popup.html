@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Page TL;DR Reader</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h3>Page TL;DR</h3>
+    <span id="readTime" class="badge">-- min read</span>
+  </header>
+
+  <div class="controls">
+    <label>Bullets:
+      <select id="bulletCount">
+        <option value="3">3</option>
+        <option value="5" selected>5</option>
+        <option value="7">7</option>
+      </select>
+    </label>
+    <button id="summarizeBtn" class="primary">Summarize</button>
+    <button id="copyBtn" class="secondary">Copy</button>
+  </div>
+
+  <div id="keywords" class="chips"></div>
+  <ul id="summaryList" class="summary-list"></ul>
+  <div id="status" class="status" hidden></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Focus Pomodoro Blocker",
+  "version": "1.0.0",
+  "description": "Pomodoro focus timer with session tracking and distraction site blocker",
+  "permissions": ["storage", "alarms", "notifications", "tabs"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Focus Pomodoro Blocker"
+  }
+}

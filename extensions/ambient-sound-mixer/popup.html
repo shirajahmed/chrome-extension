@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Ambient Sound Mixer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h3>Ambient Mixer</h3>
+    <button id="toggleBtn" class="primary">Play</button>
+  </header>
+
+  <p class="subtitle">Live Web Audio soundscapes — no files or streaming.</p>
+
+  <div class="channels">
+    <label class="channel">
+      <span>🌧 Rain</span>
+      <input id="rain" type="range" min="0" max="100" value="40">
+    </label>
+    <label class="channel">
+      <span>🌊 Ocean Waves</span>
+      <input id="waves" type="range" min="0" max="100" value="0">
+    </label>
+    <label class="channel">
+      <span>🍃 Soft Wind</span>
+      <input id="wind" type="range" min="0" max="100" value="0">
+    </label>
+    <label class="channel">
+      <span>📻 White Noise</span>
+      <input id="white" type="range" min="0" max="100" value="0">
+    </label>
+  </div>
+
+  <button id="muteBtn" class="secondary">Mute All</button>
+  <script src="popup.js"></script>
+</body>
+</html>

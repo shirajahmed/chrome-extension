@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Ambient Sound Mixer",
+  "version": "1.0.0",
+  "description": "Synthesized ambient focus sounds (rain, waves, wind, white noise) with zero downloads",
+  "permissions": [],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Ambient Sound Mixer"
+  }
+}

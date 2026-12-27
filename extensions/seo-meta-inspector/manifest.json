@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "SEO & Meta Inspector",
+  "version": "1.0.0",
+  "description": "Audit page title, meta description, OpenGraph, headings, image alt tags and JSON-LD",
+  "permissions": ["activeTab", "scripting"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "SEO & Meta Inspector"
+  }
+}

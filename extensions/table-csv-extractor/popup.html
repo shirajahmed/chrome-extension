@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Table CSV & JSON Extractor</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h3>Table Extractor</h3>
+    <span id="tableBadge" class="badge">0 tables</span>
+  </header>
+
+  <select id="tableSelect"></select>
+
+  <div class="row">
+    <button id="csvBtn" class="primary">Download CSV</button>
+    <button id="jsonBtn" class="secondary">JSON</button>
+    <button id="mdBtn" class="secondary">Markdown</button>
+  </div>
+
+  <div class="row">
+    <button id="copyCsvBtn" class="secondary">Copy CSV</button>
+    <button id="copyMdBtn" class="secondary">Copy Markdown</button>
+  </div>
+
+  <div id="status" class="status" hidden></div>
+  <pre id="preview" class="preview">Scanning active page...</pre>
+
+  <script src="popup.js"></script>
+</body>
+</html>

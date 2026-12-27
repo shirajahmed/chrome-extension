@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Password Health & Generator",
+  "version": "1.0.0",
+  "description": "Generate strong passwords or passphrases and analyze entropy locally",
+  "permissions": [],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Password Health & Generator"
+  }
+}

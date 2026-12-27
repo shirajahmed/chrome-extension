@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Focus Pomodoro Blocker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h3>Focus Timer</h3>
+    <span id="sessionBadge" class="badge">0 done</span>
+  </header>
+
+  <div class="timer-card">
+    <div id="timerDisplay" class="timer">25:00</div>
+    <div class="row">
+      <button id="startBtn" class="primary">Start Focus</button>
+      <button id="stopBtn" class="secondary">Reset</button>
+    </div>
+    <div class="presets">
+      <button data-mins="15" class="chip">15m</button>
+      <button data-mins="25" class="chip">25m</button>
+      <button data-mins="50" class="chip">50m</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <label>Blocklist (domains):</label>
+    <div class="row">
+      <input id="domainInput" type="text" placeholder="e.g. youtube.com">
+      <button id="addDomainBtn" class="secondary">Add</button>
+    </div>
+    <div id="domainList" class="list"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
