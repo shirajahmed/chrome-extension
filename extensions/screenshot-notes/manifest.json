@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Screenshot + Notes",
+  "version": "1.0.0",
+  "description": "Take screenshots, add annotations, and save with notes",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://localhost:3002/*",
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Screenshot + Notes"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "html2canvas.min.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+  <h3>Resume Helper</h3>
+
+  <div class="section">
+    <h4>1. Analyze Resume</h4>
+    <div class="upload-area" id="uploadArea">
+      Drag & Drop Resume or Click to Upload
+    </div>
+    <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.txt">
+    <button id="scanPageBtn" class="secondary" style="width: 100%;">Scan Resume from Page</button>
+
+    <div id="analysisResult" class="analysis-result" style="display: none;">
+      <h4>ATS Score: <span class="score" id="atsScore">-</span>/100</h4>
+      <div class="suggestions">
+        <h5>Suggestions</h5>
+        <div id="suggestionsList"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h4>2. Check Against Job Description</h4>
+    <textarea id="jobDescription" placeholder="Paste job description here..."></textarea>
+    <button id="matchJobBtn" style="width: 100%;">Analyze Match</button>
+    <div id="matchResult" class="analysis-result" style="display: none;"></div>
+  </div>
+
+  <div class="section">
+    <h4>3. Tools & Templates</h4>
+    <button id="rewriteBtn" class="secondary">AI Rewrite</button>
+    <button id="grammarCheckBtn" class="secondary">Grammar Check</button>
+    <div class="templates">
+      <h5>Resume Templates</h5>
+      <div id="templatesList">
+        <div class="template-item" data-template="modern">Modern</div>
+        <div class="template-item" data-template="classic">Classic</div>
+        <div class="template-item" data-template="creative">Creative</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

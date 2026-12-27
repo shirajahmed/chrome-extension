@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { width: 300px; padding: 15px; }
+    .toggle { margin: 10px 0; }
+    .message-list { max-height: 200px; overflow-y: auto; }
+    .message-item { padding: 5px; border: 1px solid #ddd; margin: 5px 0; }
+    button { padding: 8px 12px; margin: 5px; }
+    input, textarea { width: 100%; margin: 5px 0; padding: 5px; }
+  </style>
+</head>
+<body>
+  <h3>WhatsApp Auto Reply</h3>
+  
+  <div class="toggle">
+    <label>
+      <input type="checkbox" id="enableAutoReply"> Enable Auto Reply
+    </label>
+  </div>
+
+  <div>
+    <h4>Add Reply Message</h4>
+    <input type="text" id="keyword" placeholder="Keyword (optional)">
+    <textarea id="message" placeholder="Reply message" rows="3"></textarea>
+    <input type="number" id="delay" placeholder="Delay (seconds)" min="1" value="5">
+    <button id="addMessage">Add Message</button>
+  </div>
+
+  <div class="message-list" id="messageList"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

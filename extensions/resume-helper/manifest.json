@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Resume Helper",
+  "version": "1.0.0",
+  "description": "Scan resume, suggest improvements, ATS score analysis",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "http://localhost:3003/*",
+    "https://*.linkedin.com/*",
+    "https://*.indeed.com/*",
+    "https://*.ziprecruiter.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.linkedin.com/*",
+        "https://*.indeed.com/*",
+        "https://*.ziprecruiter.com/*"
+      ],
+      "js": ["content.js"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Resume Helper"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

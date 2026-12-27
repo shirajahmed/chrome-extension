@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { width: 400px; padding: 15px; }
+    .save-section { margin: 15px 0; padding: 10px; border: 1px solid #ddd; }
+    textarea { width: 100%; height: 100px; margin: 5px 0; }
+    input { width: 100%; padding: 5px; margin: 5px 0; }
+    button { padding: 8px 12px; margin: 5px; }
+    .prompt-item { padding: 10px; border: 1px solid #ddd; margin: 5px 0; position: relative; }
+    .prompt-item:hover { background: #f9f9f9; }
+    .copy-btn { position: absolute; top: 5px; right: 5px; }
+    .tags { font-size: 12px; color: #666; }
+    .category { font-weight: bold; color: #007cba; }
+    .search-box { margin: 10px 0; }
+    .filter-section { margin: 10px 0; }
+    .marketplace { margin: 15px 0; }
+    .prompt-list { max-height: 300px; overflow-y: auto; }
+  </style>
+</head>
+<body>
+  <h3>AI Prompt Saver</h3>
+  
+  <div class="save-section">
+    <h4>Save Current Prompt</h4>
+    <button id="capturePrompt">📝 Capture from Page</button>
+    <textarea id="promptText" placeholder="Or paste prompt here..."></textarea>
+    <input type="text" id="promptTitle" placeholder="Prompt title">
+    <select id="category">
+      <option value="general">General</option>
+      <option value="coding">Coding</option>
+      <option value="writing">Writing</option>
+      <option value="analysis">Analysis</option>
+      <option value="creative">Creative</option>
+    </select>
+    <input type="text" id="tags" placeholder="Tags (comma separated)">
+    <button id="savePrompt">💾 Save Prompt</button>
+  </div>
+  
+  <div class="search-box">
+    <input type="text" id="searchPrompts" placeholder="🔍 Search prompts...">
+  </div>
+  
+  <div class="filter-section">
+    <select id="filterCategory">
+      <option value="">All Categories</option>
+      <option value="general">General</option>
+      <option value="coding">Coding</option>
+      <option value="writing">Writing</option>
+      <option value="analysis">Analysis</option>
+      <option value="creative">Creative</option>
+    </select>
+    <button id="cloudSync">☁️ Sync</button>
+    <button id="sharePrompts">🔗 Share</button>
+  </div>
+  
+  <div class="prompt-list" id="promptList"></div>
+  
+  <div class="marketplace">
+    <h4>Prompt Marketplace</h4>
+    <button id="browseMarketplace">🛒 Browse Marketplace</button>
+    <button id="publishPrompt">📤 Publish Prompt</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Text Selection Translator",
+  "version": "1.0",
+  "description": "Translate selected text using Gemini AI",
+  "permissions": ["storage"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ]
+}

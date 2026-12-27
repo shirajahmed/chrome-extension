@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+  <h3>Screenshot & Notes</h3>
+
+  <div class="section">
+    <button id="takeScreenshot">📸 Take Quick Screenshot</button>
+    <button id="annotate" class="secondary">✏️ Annotate & Capture</button>
+  </div>
+
+  <div class="section">
+    <h4>Save Screenshot</h4>
+    <div id="screenshotStatus" style="text-align: center; padding: 10px; color: #555;"></div>
+    <textarea id="notes" placeholder="Add your notes here..."></textarea>
+    <input type="text" id="tags" placeholder="Tags (comma, separated)">
+    <input type="text" id="folder" placeholder="Folder name (e.g., 'Work')">
+    <button id="saveNotes">💾 Save</button>
+  </div>
+  
+  <div class="section">
+    <h4>Saved Items</h4>
+    <button id="exportPDF" class="secondary">📄 Export All as PDF</button>
+    <div class="saved-items" id="savedItems">
+      <p>Loading saved items...</p>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "WhatsApp Auto Reply",
+  "version": "1.0.0",
+  "description": "Auto reply on WhatsApp Web with multiple messages, time-based and keyword-based replies",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://web.whatsapp.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "WhatsApp Auto Reply"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

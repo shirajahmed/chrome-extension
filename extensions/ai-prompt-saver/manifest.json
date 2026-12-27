@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "AI Prompt Saver",
+  "version": "1.0.0",
+  "description": "Save ChatGPT/Gemini prompts with categories, tags, and sharing",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://chat.openai.com/*",
+    "https://gemini.google.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://chat.openai.com/*", "https://gemini.google.com/*"],
+      "js": ["content.js"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AI Prompt Saver"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
